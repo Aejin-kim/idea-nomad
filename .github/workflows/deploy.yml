@@ -3,34 +3,43 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch:  # 수동 실행 허용
 
+# 동시 배포 방지 + 최신 배포 우선
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# GitHub Pages에 필요한 기본 권한
 permissions:
   contents: read
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build with Astro
+      - name: Build site (Astro)
         run: npm run build
+        env:
+          # GitHub Pages 기본 URL (idea-nomad.com 도메인 연결 시 자동 덮어씀)
+          PUBLIC_SITE_URL: https://Aejin-kim.github.io/idea-nomad
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -38,11 +47,11 @@ jobs:
           path: ./dist
 
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

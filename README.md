@@ -133,20 +133,21 @@ tags: ["tag1", "tag2"]
 git init
 git add .
 git commit -m "Initial commit"
-git remote add origin https://github.com/USERNAME/REPO-NAME.git
+git remote add origin https://github.com/Aejin-kim/idea-nomad.git
 git push -u origin main
 ```
 
 ### 2. base 경로 설정
-`astro.config.mjs`에서 `base`를 저장소 이름으로 변경:
+이미 `astro.config.mjs`에 다음이 설정되어 있습니다:
 ```javascript
 export default defineConfig({
-  base: '/REPO-NAME/',  // 저장소 이름
-  site: 'https://USERNAME.github.io',
+  base: '/idea-nomad',                  // 저장소 이름
+  site: 'https://Aejin-kim.github.io/idea-nomad',
 });
 ```
 
 ### 3. GitHub Actions 워크플로 생성
+이미 `.github/workflows/deploy.yml`이 준비되어 있습니다.
 `.github/workflows/deploy.yml` 파일 생성:
 ```yaml
 name: Deploy to GitHub Pages

@@ -46,7 +46,7 @@ const currentMarkSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 
           </div>
           <div class="compare-image">
             <img
-              src="/images/logo-reference.png"
+              src={`${import.meta.env.BASE_URL}/images/logo-reference.png`}
               alt="Reference iN monogram from user"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
