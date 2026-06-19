@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120">
+  <!--
+    Logo B: Symbol + Wordmark
+    Abstract icon (lightbulb = idea, network node = nomad) + text
+    Great for business cards, favicons
+  -->
+  <defs>
+    <linearGradient id="iconB" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#00f5a0"/>
+    </linearGradient>
+    <filter id="glowB" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Icon: abstract lightbulb made from a circle + node points -->
+  <g transform="translate(50, 60)">
+    <!-- outer ring -->
+    <circle cx="0" cy="0" r="32" fill="none" stroke="url(#iconB)" stroke-width="2" opacity="0.4"/>
+    <!-- inner solid circle -->
+    <circle cx="0" cy="0" r="20" fill="url(#iconB)" opacity="0.15"/>
+    <!-- center bulb dot -->
+    <circle cx="0" cy="0" r="6" fill="url(#iconB)" filter="url(#glowB)"/>
+    <!-- 3 small connection nodes (nomad = travels) -->
+    <circle cx="22" cy="-12" r="3" fill="#00f5a0"/>
+    <circle cx="-22" cy="12" r="3" fill="#00d4ff"/>
+    <circle cx="14" cy="22" r="3" fill="#00f5a0"/>
+  </g>
+
+  <!-- Wordmark: idea- + NOMAD stacked -->
+  <g transform="translate(240, 60)">
+    <text x="0" y="-8" text-anchor="middle"
+          font-family="-apple-system, system-ui, 'Pretendard', sans-serif"
+          font-size="34" font-weight="400" letter-spacing="-1"
+          fill="#9ca3b8">idea</text>
+    <text x="0" y="32" text-anchor="middle"
+          font-family="-apple-system, system-ui, 'Pretendard', sans-serif"
+          font-size="40" font-weight="900" letter-spacing="0"
+          fill="#00f5a0" filter="url(#glowB)">-NOMAD</text>
+  </g>
+</svg>

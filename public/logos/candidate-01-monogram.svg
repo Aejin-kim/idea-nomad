@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <filter id="glow1" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dark background -->
+  <rect width="1200" height="300" fill="#0a0e1a"/>
+
+  <!-- Top label -->
+  <text x="40" y="40" font-family="-apple-system, system-ui, sans-serif" font-size="14" font-weight="500" fill="#6b7390" letter-spacing="3">CANDIDATE 01 — MINIMAL MONOGRAM</text>
+
+  <!-- Centered monogram -->
+  <g transform="translate(600, 170)">
+    <!-- "i" with floating dot above (representing the idea that travels) -->
+    <line x1="-80" y1="-40" x2="-80" y2="50" stroke="#00f5a0" stroke-width="14" stroke-linecap="round" filter="url(#glow1)"/>
+    <circle cx="-80" cy="-65" r="14" fill="#00f5a0" filter="url(#glow1)"/>
+
+    <!-- Separator dot -->
+    <circle cx="-30" cy="0" r="6" fill="#9ca3b8"/>
+
+    <!-- "N" stylized with diagonal -->
+    <path d="M 0,-40 L 0,50 M 0,-40 L 80,50 M 80,-40 L 80,50" stroke="#00f5a0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow1)"/>
+  </g>
+
+  <!-- Tagline below -->
+  <text x="600" y="270" font-family="-apple-system, system-ui, sans-serif" font-size="14" font-weight="400" text-anchor="middle" fill="#9ca3b8" letter-spacing="2">i · N — the idea that travels</text>
+</svg>

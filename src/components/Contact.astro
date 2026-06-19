@@ -1,0 +1,180 @@
+---
+import { t } from '../i18n/ui';
+// Contact: CTA + contact info
+---
+
+<section id="contact" class="section contact-section">
+  <div class="container">
+    <div class="contact-card">
+      <div class="contact-glow"></div>
+      <div class="contact-content">
+        <div class="section-badge">
+          <span class="lang-ko">{t.ko.contactBadge}</span>
+          <span class="lang-en">{t.en.contactBadge}</span>
+        </div>
+        <h2 class="contact-title">
+          <span class="lang-ko">{t.ko.contactTitle}</span>
+          <span class="lang-en">{t.en.contactTitle}</span>
+        </h2>
+        <p class="contact-desc">
+          <span class="lang-ko">{t.ko.contactDesc}</span>
+          <span class="lang-en">{t.en.contactDesc}</span>
+        </p>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div>
+              <div class="contact-label"><span class="lang-ko">{t.ko.contactLabel}</span><span class="lang-en">{t.en.contactLabel}</span></div>
+              <a href="mailto:hello@idea-nomad.com" class="contact-value">hello@idea-nomad.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">🌐</span>
+            <div>
+              <div class="contact-label"><span class="lang-ko">{t.ko.contactLabel2}</span><span class="lang-en">{t.en.contactLabel2}</span></div>
+              <a href="https://idea-nomad.com" target="_blank" rel="noopener" class="contact-value">idea-nomad.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">⏱️</span>
+            <div>
+              <div class="contact-label"><span class="lang-ko">{t.ko.contactLabel3}</span><span class="lang-en">{t.en.contactLabel3}</span></div>
+              <span class="contact-value"><span class="lang-ko">{t.ko.contactValue3}</span><span class="lang-en">{t.en.contactValue3}</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-buttons">
+          <a href="mailto:hello@idea-nomad.com?subject=%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98" class="btn btn-primary contact-btn">
+            🎓 <span class="lang-ko">강의 문의</span><span class="lang-en">Course Inquiry</span>
+          </a>
+          <a href="mailto:hello@idea-nomad.com?subject=%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98" class="btn btn-secondary contact-btn">
+            💼 <span class="lang-ko">프로젝트 문의</span><span class="lang-en">Project Inquiry</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 80px 0;
+  }
+
+  .contact-card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 60px 40px;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .contact-glow {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(0, 245, 160, 0.08);
+    border: 1px solid rgba(0, 245, 160, 0.2);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .contact-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.03em;
+  }
+
+  .contact-desc {
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .contact-icon {
+    font-size: 1.5rem;
+  }
+
+  .contact-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .contact-value {
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: var(--transition);
+  }
+
+  a.contact-value:hover {
+    color: var(--accent);
+  }
+
+  .contact-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-btn {
+    font-size: 1rem;
+    padding: 14px 28px;
+  }
+
+  @media (max-width: 768px) {
+    .contact-card {
+      padding: 40px 20px;
+    }
+    .contact-info {
+      gap: 24px;
+      flex-direction: column;
+      align-items: center;
+    }
+    .contact-item {
+      text-align: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>

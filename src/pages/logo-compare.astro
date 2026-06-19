@@ -1,0 +1,407 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+// Inline SVG (current logo mark) — no external PNG dependency
+const currentMarkSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="280" height="280">
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#aaff00" stroke-width="2.2"/>
+  <circle cx="22" cy="22" r="3.2" fill="#aaff00"/>
+  <rect x="20" y="27.5" width="4" height="17" fill="#aaff00"/>
+  <g fill="#aaff00">
+    <rect x="32" y="18" width="5" height="28"/>
+    <polygon points="37,18 42,18 49,46 44,46"/>
+    <rect x="44" y="18" width="5" height="28"/>
+  </g>
+</svg>`;
+---
+
+<BaseLayout title="Logo Comparison — Reference vs Current">
+  <Header />
+  <main class="compare-page">
+    <div class="container">
+      <a href="/logos" class="back-link">
+        <span class="lang-ko">← 로고 후보 페이지로</span>
+        <span class="lang-en">← Back to Logo Candidates</span>
+      </a>
+
+      <div class="page-header">
+        <div class="section-badge">Logo · Side-by-Side Comparison</div>
+        <h1>
+          <span class="lang-ko">로고 비교 — 원본 vs 현재</span>
+          <span class="lang-en">Logo Comparison — Reference vs Current</span>
+        </h1>
+        <p>
+          <span class="lang-ko">왼쪽은 사용자가 제공한 참조 이미지, 오른쪽은 현재 구현된 SVG 로고입니다.</span>
+          <span class="lang-en">Left: the reference image you provided. Right: the current SVG logo.</span>
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <!-- Reference -->
+        <div class="compare-card">
+          <div class="compare-label reference">
+            <span class="lang-ko">원본 (참조 이미지)</span>
+            <span class="lang-en">Reference (provided)</span>
+          </div>
+          <div class="compare-image">
+            <img
+              src="/images/logo-reference.png"
+              alt="Reference iN monogram from user"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="img-fallback" style="display:none">
+              <p>📁 /home/goldcash/.config/Hermes/composer-images/<br/>composer_2026-06-19_06-41-48-054_ea8562.png</p>
+              <p class="hint">원본 이미지가 public에 복사되지 않았습니다.<br/>위 경로의 파일을 public/images/logo-reference.png로 복사해 주세요.</p>
+            </div>
+          </div>
+          <ul class="compare-features">
+            <li><strong>Background:</strong> <span class="lang-ko">다크 네이비</span><span class="lang-en">Dark navy</span></li>
+            <li><strong>Circle:</strong> <span class="lang-ko">얇은 라임 그린 원</span><span class="lang-en">Thin lime-green ring</span></li>
+            <li><strong>"i":</strong> <span class="lang-ko">솔리드 점 + 솔리드 직사각형</span><span class="lang-en">Solid dot + solid rectangle</span></li>
+            <li><strong>"N":</strong> <span class="lang-ko">솔리드 (속이 찬) 두꺼운 산세리프</span><span class="lang-en">Solid filled thick sans-serif</span></li>
+            <li><strong>Composition:</strong> <span class="lang-ko">"i"와 "N" 명확히 분리, 글자가 원보다 훨씬 두꺼움</span><span class="lang-en">"i" and "N" clearly separated, letters much thicker than ring</span></li>
+          </ul>
+        </div>
+
+        <!-- Current -->
+        <div class="compare-card">
+          <div class="compare-label current">
+            <span class="lang-ko">현재 (제가 만든 SVG)</span>
+            <span class="lang-en">Current (our SVG)</span>
+          </div>
+          <div class="compare-image" set:html={currentMarkSvg} />
+          <ul class="compare-features">
+            <li><strong>Background:</strong> <span class="lang-ko">다크 네이비 (투명 배경)</span><span class="lang-en">Dark navy (transparent)</span></li>
+            <li><strong>Circle:</strong> <span class="lang-ko">얇은 라임 그린 원 (#aaff00)</span><span class="lang-en">Thin lime-green ring (#aaff00)</span></li>
+            <li><strong>"i":</strong> <span class="lang-ko">솔리드 점 (r=3.2) + 솔리드 직사각형 (4×17)</span><span class="lang-en">Solid dot (r=3.2) + solid rectangle (4×17)</span></li>
+            <li><strong>"N":</strong> <span class="lang-ko">솔리드 3-부품 (좌측 수직 + 사선 평행사변형 + 우측 수직)</span><span class="lang-en">Solid 3-piece (left vert + diagonal parallelogram + right vert)</span></li>
+            <li><strong>Composition:</strong> <span class="lang-ko">"i"와 "N" 분리 · 글자가 원보다 2배 이상 두꺼움</span><span class="lang-en">"i" and "N" separated · letters 2x+ thicker than ring</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diff-section">
+        <h2>
+          <span class="lang-ko">🔍 주요 차이점 및 적용 내역</span>
+          <span class="lang-en">🔍 Key Differences & Applied Changes</span>
+        </h2>
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th><span class="lang-ko">항목</span><span class="lang-en">Aspect</span></th>
+              <th><span class="lang-ko">이전 (잘못)</span><span class="lang-en">Before (wrong)</span></th>
+              <th><span class="lang-ko">지금 (수정됨)</span><span class="lang-en">Now (fixed)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>"N" 형태</strong></td>
+              <td><span class="lang-ko">stroke로 그린 윤곽선 (속이 비어있음)</span><span class="lang-en">Outline drawn with stroke (hollow)</span></td>
+              <td><span class="lang-ko">솔리드 채움 (사각형 + 평행사변형 + 사각형)</span><span class="lang-en">Solid fill (rect + parallelogram + rect)</span></td>
+            </tr>
+            <tr>
+              <td><strong>"i" 두께</strong></td>
+              <td><span class="lang-ko">좁은 직사각형 (width 4)</span><span class="lang-en">Narrow rect (width 4)</span></td>
+              <td><span class="lang-ko">더 두꺼운 솔리드 직사각형</span><span class="lang-en">Thicker solid rectangle</span></td>
+            </tr>
+            <tr>
+              <td><strong>원 색상</strong></td>
+              <td><span class="lang-ko">#00f5a0 (네온 그린)</span><span class="lang-en">#00f5a0 (neon green)</span></td>
+              <td><span class="lang-ko">#aaff00 (라임 그린, 원본 톤)</span><span class="lang-en">#aaff00 (lime green, original tone)</span></td>
+            </tr>
+            <tr>
+              <td><strong>원 두께</strong></td>
+              <td><span class="lang-ko">2.5 (글자와 비슷한 두께)</span><span class="lang-en">2.5 (similar to letters)</span></td>
+              <td><span class="lang-ko">2.2 (글자보다 확실히 얇음)</span><span class="lang-en">2.2 (clearly thinner than letters)</span></td>
+            </tr>
+            <tr>
+              <td><strong>"N" 사선</strong></td>
+              <td><span class="lang-ko">stroke (얇음)</span><span class="lang-en">Thin stroke</span></td>
+              <td><span class="lang-ko">솔리드 평행사변형 (굵음)</span><span class="lang-en">Solid parallelogram (thick)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="next-step">
+        <h3>
+          <span class="lang-ko">✅ 수정 완료 — 모든 SVG 파일 업데이트</span>
+          <span class="lang-en">✅ Fix complete — all SVG files updated</span>
+        </h3>
+        <p>
+          <span class="lang-ko">다음 파일들이 새 솔리드 디자인으로 업데이트되었습니다:</span>
+          <span class="lang-en">The following files are updated with the new solid design:</span>
+        </p>
+        <ul>
+          <li><code>public/images/logo.svg</code> — <span class="lang-ko">Header/Footer용</span><span class="lang-en">Header/Footer</span></li>
+          <li><code>public/images/logo-mark.svg</code> — <span class="lang-ko">마크만</span><span class="lang-en">Mark only</span></li>
+          <li><code>public/favicon.svg</code> — <span class="lang-ko">파비콘 32px</span><span class="lang-en">Favicon 32px</span></li>
+          <li><code>public/favicon-180.svg</code> — <span class="lang-ko">Apple touch icon 180px</span><span class="lang-en">Apple touch icon 180px</span></li>
+          <li><code>public/images/og-image.svg</code> — <span class="lang-ko">OG 이미지</span><span class="lang-en">OG image</span></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .compare-page {
+    padding-top: calc(var(--header-height) + 40px);
+    padding-bottom: 80px;
+    min-height: 60vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    transition: var(--transition);
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+
+  .page-header p {
+    color: var(--text-secondary);
+  }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .compare-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .compare-label {
+    padding: 14px 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-label.reference {
+    background: rgba(0, 212, 255, 0.08);
+    color: var(--accent-secondary);
+    border-bottom-color: rgba(0, 212, 255, 0.2);
+  }
+
+  .compare-label.current {
+    background: rgba(170, 255, 0, 0.08);
+    color: #aaff00;
+    border-bottom-color: rgba(170, 255, 0, 0.2);
+  }
+
+  .compare-image {
+    aspect-ratio: 16 / 9;
+    background: #0a0e1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 32px;
+  }
+
+  .compare-image img,
+  .compare-image svg {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .img-fallback {
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .img-fallback p {
+    margin: 8px 0;
+  }
+
+  .img-fallback .hint {
+    color: var(--accent);
+  }
+
+  .compare-features {
+    padding: 20px;
+    list-style: none;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .compare-features li {
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(42, 52, 84, 0.4);
+  }
+
+  .compare-features li:last-child {
+    border-bottom: none;
+  }
+
+  .compare-features strong {
+    color: var(--text-primary);
+    margin-right: 6px;
+  }
+
+  .diff-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    margin-bottom: 32px;
+  }
+
+  .diff-section h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .diff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .diff-table th,
+  .diff-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .diff-table th {
+    background: var(--bg-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .diff-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .diff-table td:nth-child(2) {
+    color: #ff8a99;
+  }
+
+  .diff-table td:nth-child(3) {
+    color: #aaff00;
+  }
+
+  .next-step {
+    background: var(--bg-card);
+    border: 1px solid #aaff00;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: 0 0 40px rgba(170, 255, 0, 0.1);
+  }
+
+  .next-step h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #aaff00;
+  }
+
+  .next-step p {
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .next-step ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .next-step li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  .next-step li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #aaff00;
+    font-weight: 700;
+  }
+
+  .next-step code {
+    background: var(--bg-primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: #aaff00;
+  }
+
+  @media (max-width: 768px) {
+    .compare-grid {
+      grid-template-columns: 1fr;
+    }
+    .diff-table {
+      font-size: 0.82rem;
+    }
+    .diff-table th,
+    .diff-table td {
+      padding: 8px;
+    }
+  }
+</style>

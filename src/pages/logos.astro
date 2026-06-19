@@ -1,0 +1,396 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const logos = [
+  {
+    id: 1,
+    src: '/images/logos/logo-01-pin.png',
+    nameKo: '핀 + 번개 마크',
+    nameEn: 'Pin + Lightning Mark',
+    concept: 'i + N 통합 마크',
+    descKo: '소문자 "i"를 지도 핀으로 스타일링, 핀 안에 작은 번개가 들어가 "한 곳이 아닌 어디든, 빠르게" 라는 의미를 담아냅니다.',
+    descEn: 'Lowercase "i" styled as a map pin with a tiny lightning bolt inside, expressing "anywhere, fast".',
+    strength: 'idea(아이디어)와 nomad(유목민) 두 단어의 의미를 한 마크에 압축',
+  },
+  {
+    id: 2,
+    src: '/images/logos/logo-02-monogram.png',
+    nameKo: 'iN 모노그램',
+    nameEn: 'iN Monogram',
+    concept: '최소주의 모노그램',
+    descKo: '독립된 "i"와 "N" 두 글자가 얇은 원 안에 배치된 강렬한 산세리프 모노그램. 모든 사이즈에서 또렷하게 읽힙니다.',
+    descEn: 'Bold geometric monogram: an independent "i" and "N" inside a thin circle. Crisp at any size.',
+    strength: '앱 아이콘 · 파비콘 · 명함 등 모든 매체에 최적, 가장 임팩트 있는 브랜드 마크',
+    svgInline: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="280" height="280" style="display:block;margin:0 auto;">
+      <g transform="translate(32, 32)">
+        <circle cx="0" cy="0" r="28" fill="none" stroke="#00f5a0" stroke-width="2.5"/>
+        <circle cx="-9" cy="-9" r="2.5" fill="#00f5a0"/>
+        <rect x="-11" y="-3" width="4" height="16" rx="0.3" fill="#00f5a0"/>
+        <path d="M 2 -11 L 2 13 L 14 -11 L 14 13" fill="none" stroke="#00f5a0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+      </g>
+    </svg>`,
+  },
+  {
+    id: 3,
+    src: '/images/logos/logo-03-compass.png',
+    nameKo: '나침반 마크',
+    nameEn: 'Compass Mark',
+    concept: '항해 도구 모티프',
+    descKo: '유목민이 별을 따라 여행하던 것처럼, 나침반이 "방향을 잡고 떠돈다"는 브랜드 정체성을 강조합니다.',
+    descEn: 'Like nomads following stars, a compass emphasizes the brand identity of "wandering with direction".',
+    strength: '"유목민" 의미를 가장 직접적으로 표현, 기술 회사의 탐구 정신과도 부합',
+  },
+  {
+    id: 4,
+    src: '/images/logos/logo-04-hourglass.png',
+    nameKo: '모래시계 마크',
+    nameEn: 'Hourglass Mark',
+    concept: '시간과 흐름',
+    descKo: '위쪽의 모래 입자가 아래로 떨어지며 별자리로 변환 — "아이디어는 한 곳에 머물지 않고 변화한다"는 시간성.',
+    descEn: 'Sand particles falling and transforming into constellations, expressing "ideas flow and transform over time".',
+    strength: '강의/교육과 연결 — 시간 투자로 아이디어를 가꾸는 의미',
+  },
+  {
+    id: 5,
+    src: '/images/logos/logo-05-path.png',
+    nameKo: '경로 / 발자국 마크',
+    nameEn: 'Path / Footprint Mark',
+    concept: '여정과 흔적',
+    descKo: '구불구불한 점선 경로가 위쪽 별표로 향하는 모양 — 아이디어가 지나간 흔적과 여정을 시각화합니다.',
+    descEn: 'Winding dotted path leading to a star, visualizing the journey and traces of ideas.',
+    strength: '여러 프로젝트를 진행하며 자취를 남기는 1인 기업/스튜디오 느낌',
+  },
+];
+---
+
+<BaseLayout title="Logo Candidates — idea-NOMAD">
+  <Header />
+  <main class="logo-page">
+    <div class="container">
+      <a href="/" class="back-link">
+        <span class="lang-ko">← 메인으로 돌아가기</span>
+        <span class="lang-en">← Back to main</span>
+      </a>
+
+      <div class="page-header">
+        <div class="section-badge">Logo Candidates · Selected ✓</div>
+        <h1>
+          <span class="lang-ko">idea-NOMAD 로고 후보</span>
+          <span class="lang-en">idea-NOMAD Logo Candidates</span>
+        </h1>
+        <p>
+          <span class="lang-ko"><strong>No. 02 iN 모노그램 + idea(흰색) · -NOMAD(녹색)</strong> 조합으로 선정되었습니다. 다른 4개는 비교 참고용으로 남겨두었습니다.</span>
+          <span class="lang-en"><strong>Selected: No. 02 iN monogram + idea (white) · -NOMAD (green)</strong>. The other 4 are kept for reference.</span>
+        </p>
+      </div>
+
+      <div class="logos-grid">
+        {logos.map((logo) => (
+          <article class={`logo-card ${logo.id === 2 ? 'selected' : ''} ${logo.id !== 2 ? 'dimmed' : ''}`}>
+            <div class="logo-header">
+              <span class="logo-number">No. 0{logo.id}</span>
+              <span class="logo-concept">{logo.concept}</span>
+              {logo.id === 2 && <span class="logo-badge"><span class="lang-ko">선택됨</span><span class="lang-en">Selected</span></span>}
+            </div>
+
+            <div class="logo-image-wrap">
+              {logo.id === 2 ? (
+                <div class="logo-svg-final" set:html={logo.svgInline} />
+              ) : (
+                <img src={logo.src} alt={logo.nameEn} loading="lazy" />
+              )}
+            </div>
+
+            <div class="logo-meta">
+              <h2>
+                <span class="lang-ko">{logo.nameKo}</span>
+                <span class="lang-en">{logo.nameEn}</span>
+              </h2>
+              <p class="logo-desc">
+                <span class="lang-ko">{logo.descKo}</span>
+                <span class="lang-en">{logo.descEn}</span>
+              </p>
+              <div class="logo-strength">
+                <span class="strength-label"><span class="lang-ko">강점</span><span class="lang-en">Strength</span></span>
+                <span class="lang-ko">{logo.strength}</span>
+                <span class="lang-en">{logo.strength}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="next-step">
+        <h3>
+          <span class="lang-ko">✓ No. 02 iN 모노그램으로 선정되었습니다</span>
+          <span class="lang-en">✓ Selected: No. 02 iN Monogram</span>
+        </h3>
+        <p>
+          <span class="lang-ko">선택하신 디자인으로 다음을 진행했습니다:</span>
+          <span class="lang-en">I've completed the following based on your selection:</span>
+        </p>
+        <ul>
+          <li><span class="lang-ko">정식 SVG 로고 제작 (풀 로고 · 마크만 · 워드마크만 — 3종)</span><span class="lang-en">Final SVG logo (full · mark only · wordmark only — 3 variants)</span></li>
+          <li><span class="lang-ko">파비콘(32px / 180px Apple touch icon) + theme-color 설정</span><span class="lang-en">Favicons (32px / 180px Apple touch icon) + theme-color</span></li>
+          <li><span class="lang-ko">Header · Footer · OG 이미지에 일괄 적용</span><span class="lang-en">Applied across Header, Footer, and OG image</span></li>
+        </ul>
+        <p class="next-extra">
+          <span class="lang-ko">추가로 원하시면:</span><span class="lang-en">Available add-ons:</span>
+          명함/이메일 서식 / 라이트 모드 변형 / 앱 아이콘 PNG 세트 / 다국어 워드마크
+        </p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .logo-page {
+    padding-top: calc(var(--header-height) + 40px);
+    padding-bottom: 80px;
+    min-height: 60vh;
+  }
+
+  .container {
+    max-width: 1200px;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    transition: var(--transition);
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(0, 245, 160, 0.08);
+    border: 1px solid rgba(0, 245, 160, 0.2);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+
+  .page-header p {
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  .logos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 64px;
+  }
+
+  .logo-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+  }
+
+  .logo-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0, 245, 160, 0.1);
+  }
+
+  .logo-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 50px rgba(0, 245, 160, 0.15);
+  }
+
+  .logo-card.dimmed {
+    opacity: 0.5;
+  }
+
+  .logo-card.dimmed:hover {
+    opacity: 0.9;
+  }
+
+  .logo-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--accent);
+    color: #0a0e1a;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .logo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-number {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .logo-concept {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .logo-image-wrap {
+    aspect-ratio: 16 / 9;
+    background: var(--bg-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .logo-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .logo-svg-final {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-svg-final svg {
+    width: auto;
+    height: auto;
+    max-width: 240px;
+    max-height: 240px;
+  }
+
+  .logo-meta {
+    padding: 24px 20px;
+  }
+
+  .logo-meta h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .logo-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .logo-strength {
+    padding: 12px 14px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .strength-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .next-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .next-step h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .next-step p {
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .next-step ul {
+    list-style: none;
+    padding: 0;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .next-step li {
+    color: var(--text-secondary);
+    padding: 8px 0;
+    padding-left: 24px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .next-step li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .next-extra {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .next-step {
+      padding: 28px 20px;
+    }
+  }
+</style>

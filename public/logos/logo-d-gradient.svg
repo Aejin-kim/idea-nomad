@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <!--
+    Logo D: Gradient / Modern
+    Cyan-to-green gradient, rounded sans-serif
+    SaaS startup feel, vibrant
+  -->
+  <defs>
+    <linearGradient id="gradD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="50%" stop-color="#00f5a0"/>
+      <stop offset="100%" stop-color="#00d4ff"/>
+    </linearGradient>
+    <linearGradient id="bgD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded background card -->
+  <rect x="8" y="8" width="384" height="104" rx="20" fill="url(#bgD)" stroke="url(#gradD)" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- idea- (gradient but lighter) -->
+  <text x="200" y="60" text-anchor="middle"
+        font-family="-apple-system, system-ui, 'Pretendard', sans-serif"
+        font-size="38" font-weight="300" letter-spacing="-1"
+        fill="#9ca3b8">idea</text>
+
+  <!-- NOMAD (full gradient) -->
+  <text x="200" y="60" text-anchor="middle"
+        font-family="-apple-system, system-ui, 'Pretendard', sans-serif"
+        font-size="38" font-weight="900" letter-spacing="-1"
+        fill="url(#gradD)" dx="86">-NOMAD</text>
+
+  <!-- subtle dot decoration -->
+  <circle cx="60" cy="98" r="3" fill="#00f5a0"/>
+  <circle cx="340" cy="22" r="3" fill="#00d4ff"/>
+</svg>

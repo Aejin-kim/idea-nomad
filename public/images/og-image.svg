@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="grid" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#1a2035" stroke-width="1"/>
+    </pattern>
+    <filter id="greenGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="subtleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#0a0e1a" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#04060d" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGlow)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Decorative accent circles -->
+  <circle cx="100" cy="100" r="200" fill="#00f5a0" opacity="0.04"/>
+  <circle cx="1100" cy="530" r="250" fill="#00d4ff" opacity="0.05"/>
+
+  <!-- iN monogram (large, center-top) — independent i and N -->
+  <g transform="translate(600, 180)">
+    <!-- Thin circle -->
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#00f5a0" stroke-width="6" filter="url(#greenGlow)"/>
+    <!-- "i" — independent dot + thick rectangle -->
+    <circle cx="-26" cy="-26" r="7" fill="#00f5a0"/>
+    <rect x="-31" y="-8" width="11" height="46" rx="0.5" fill="#00f5a0"/>
+    <!-- "N" — three thick strokes, independent of "i" -->
+    <path d="M 6 -32 L 6 36 L 40 -32 L 40 36"
+          fill="none"
+          stroke="#00f5a0"
+          stroke-width="12.5"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+          filter="url(#greenGlow)"/>
+  </g>
+
+  <!-- Wordmark: idea (white) + -NOMAD (green) -->
+  <g transform="translate(600, 380)">
+    <text x="-185" y="0"
+          font-family="-apple-system, BlinkMacSystemFont, 'Pretendard Variable', Pretendard, system-ui, 'Helvetica Neue', Arial, sans-serif"
+          font-size="100"
+          font-weight="500"
+          fill="#e8ecf4"
+          letter-spacing="-3">idea</text>
+    <text x="20" y="0"
+          font-family="-apple-system, BlinkMacSystemFont, 'Pretendard Variable', Pretendard, system-ui, 'Helvetica Neue', Arial, sans-serif"
+          font-size="100"
+          font-weight="900"
+          fill="#00f5a0"
+          filter="url(#greenGlow)"
+          letter-spacing="-3">-NOMAD</text>
+  </g>
+
+  <!-- Tagline -->
+  <g transform="translate(600, 460)">
+    <text x="0" y="0"
+          font-family="-apple-system, BlinkMacSystemFont, 'Pretendard Variable', Pretendard, system-ui, 'Helvetica Neue', Arial, sans-serif"
+          font-size="26"
+          font-weight="500"
+          text-anchor="middle"
+          fill="#e8ecf4"
+          letter-spacing="0.3">A Nomad of Ideas</text>
+  </g>
+
+  <!-- Sub-tagline -->
+  <g transform="translate(600, 500)">
+    <text x="0" y="0"
+          font-family="-apple-system, BlinkMacSystemFont, 'Pretendard Variable', Pretendard, system-ui, 'Helvetica Neue', Arial, sans-serif"
+          font-size="20"
+          font-weight="400"
+          text-anchor="middle"
+          fill="#6b7390"
+          letter-spacing="1.5">Vibe Coding · Web &amp; App Dev · Open Hardware</text>
+  </g>
+
+  <!-- Domain -->
+  <g transform="translate(600, 580)">
+    <text x="0" y="0"
+          font-family="monospace"
+          font-size="22"
+          font-weight="500"
+          text-anchor="middle"
+          fill="#00d4ff"
+          filter="url(#subtleGlow)">idea-nomad.com</text>
+  </g>
+</svg>

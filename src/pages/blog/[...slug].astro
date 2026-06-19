@@ -1,0 +1,235 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+type Props = { post: CollectionEntry<'blog'> };
+const { post } = Astro.props;
+const { Content } = await post.render();
+const { data } = post;
+---
+
+<BaseLayout title={`${data.titleKo} · idea-NOMAD 블로그`}>
+  <Header />
+  <main class="post-page">
+    <div class="container">
+      <a href="/blog" class="back-link">
+        <span class="lang-ko">← 블로그로 돌아가기</span>
+        <span class="lang-en">← Back to Blog</span>
+      </a>
+
+      <article class="article">
+        <div class={`article-category article-cat-${data.category}`}>
+          {data.category === 'dev' && '💻 '}
+          {data.category === 'maker' && '🔧 '}
+          {data.category === 'business' && '📈 '}
+          {data.category.toUpperCase()}
+        </div>
+
+        <h1 class="article-title">
+          <span class="lang-ko">{data.titleKo}</span>
+          <span class="lang-en">{data.titleEn}</span>
+        </h1>
+
+        <div class="article-meta">
+          <time datetime={data.date.toISOString()}>
+            {data.date.toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </time>
+          <div class="article-tags">
+            {data.tags.map((tag) => (
+              <span class="article-tag">#{tag}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="article-body">
+          <Content />
+        </div>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .post-page {
+    padding-top: calc(var(--header-height) + 40px);
+    padding-bottom: 80px;
+  }
+
+  .container {
+    max-width: 760px;
+  }
+
+  .back-link {
+    display: inline-block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+    transition: var(--transition);
+  }
+
+  .back-link:hover {
+    color: var(--accent);
+  }
+
+  .article {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+  }
+
+  .article-category {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+
+  .article-cat-dev { background: rgba(0, 212, 255, 0.12); color: var(--accent-secondary); }
+  .article-cat-maker { background: rgba(0, 245, 160, 0.12); color: var(--accent); }
+  .article-cat-business { background: rgba(255, 181, 71, 0.12); color: var(--warning); }
+
+  .article-title {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .article-tags {
+    display: flex;
+    gap: 8px;
+  }
+
+  .article-tag {
+    color: var(--accent-secondary);
+    opacity: 0.7;
+  }
+
+  /* Markdown content styles */
+  .article-body :global(h2) {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 32px 0 12px;
+    color: var(--text-primary);
+  }
+
+  .article-body :global(h3) {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 24px 0 8px;
+    color: var(--text-primary);
+  }
+
+  .article-body :global(p) {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .article-body :global(ul),
+  .article-body :global(ol) {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+
+  .article-body :global(li) {
+    margin-bottom: 6px;
+  }
+
+  .article-body :global(ul) {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .article-body :global(ul li)::before {
+    content: '▸';
+    color: var(--accent);
+    margin-right: 8px;
+  }
+
+  .article-body :global(code) {
+    background: var(--bg-primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    color: var(--accent);
+  }
+
+  .article-body :global(pre) {
+    background: var(--bg-primary) !important;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    overflow-x: auto;
+    margin-bottom: 20px;
+  }
+
+  .article-body :global(pre code) {
+    background: none;
+    padding: 0;
+    color: var(--text-primary);
+  }
+
+  .article-body :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    padding: 12px 20px;
+    margin: 20px 0;
+    background: rgba(0, 245, 160, 0.05);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  .article-body :global(a) {
+    color: var(--accent-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .article-body :global(hr) {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  @media (max-width: 600px) {
+    .article {
+      padding: 28px;
+    }
+    .article-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>

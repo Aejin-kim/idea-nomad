@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+const { children, title = 'idea-NOMAD · 개발자 · IT 강의 · 메이커' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko" data-lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon-180.svg" />
+    <meta name="theme-color" content="#0a0e1a" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="idea-NOMAD · 개발자 · IT 강의 · 메이커" />
+    <meta
+      property="og:description"
+      content="소프트웨어 개발, IT 교육 · 강의, 메이커 활동을 함께 합니다. hello@idea-nomad.com"
+    />
+    <meta property="og:image" content="/images/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://idea-nomad.com" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="idea-NOMAD · 개발자 · IT 강의 · 메이커" />
+    <meta
+      name="twitter:description"
+      content="소프트웨어 개발, IT 교육 · 강의, 메이커 활동을 함께 합니다."
+    />
+    <meta name="twitter:image" content="/images/og-image.svg" />
+
+    <title>{title}</title>
+
+    <!-- Pretendard Font -->
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+
+    <!-- Global Styles (imported in frontmatter, bundled by Astro) -->
+
+    <!-- ===== i18n Toggle Script (runs before paint to avoid flash) ===== -->
+    <script is:inline>
+      (function () {
+        const saved = localStorage.getItem('vcl-lang') || 'ko';
+        document.documentElement.setAttribute('data-lang', saved);
+        document.documentElement.setAttribute('lang', saved === 'ko' ? 'ko' : 'en');
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <!-- ===== Language Toggle Logic ===== -->
+    <script is:inline>
+      window.toggleLang = function () {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-lang') || 'ko';
+        const next = current === 'ko' ? 'en' : 'ko';
+        html.setAttribute('data-lang', next);
+        html.setAttribute('lang', next === 'ko' ? 'ko' : 'en');
+        localStorage.setItem('vcl-lang', next);
+        // Update toggle button label
+        const btn = document.getElementById('lang-toggle');
+        if (btn) {
+          btn.querySelector('.lang-ko').style.display = next === 'ko' ? 'none' : '';
+          btn.querySelector('.lang-en').style.display = next === 'en' ? 'none' : '';
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>idea-NOMAD · Logo Candidates</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@v2.304/web/css/jetbrains-mono.css" />
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-card: #111827;
+      --bg-card-light: #1a2035;
+      --border: #2a3454;
+      --text-primary: #e8ecf4;
+      --text-secondary: #9ca3b8;
+      --text-muted: #6b7390;
+      --accent: #00f5a0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .page-header { text-align: center; margin-bottom: 48px; }
+    .page-header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .page-header p { color: var(--text-secondary); font-size: 0.95rem; }
+
+    .candidates {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .candidate {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .candidate-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .candidate-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .candidate-letter {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 245, 160, 0.12);
+      color: var(--accent);
+      border-radius: 8px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .candidate-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .candidate-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .candidate-tag {
+      padding: 4px 10px;
+      background: rgba(0, 245, 160, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0, 245, 160, 0.25);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .candidate-tag.dev { background: rgba(0, 212, 255, 0.1); color: #00d4ff; border-color: rgba(0, 212, 255, 0.25); }
+    .candidate-tag.modern { background: rgba(255, 181, 71, 0.1); color: #ffb547; border-color: rgba(255, 181, 71, 0.25); }
+
+    .preview-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .preview {
+      padding: 48px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 200px;
+      border-right: 1px solid var(--border);
+    }
+    .preview:last-child { border-right: none; }
+    .preview.dark { background: var(--bg-card); }
+    .preview.light { background: #f5f7fa; }
+    .preview img { max-width: 100%; height: auto; max-height: 120px; }
+    .preview-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 12px;
+    }
+    .preview.light .preview-label { color: #4b5563; }
+
+    .candidate-desc {
+      padding: 16px 24px;
+      background: var(--bg-card-light);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .candidate-desc strong { color: var(--accent); font-weight: 600; }
+
+    .scale-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 24px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+    }
+    .scale-row img { height: 32px; }
+    .scale-row img.medium { height: 24px; }
+    .scale-row img.small { height: 16px; }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 48px;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 600px) {
+      .preview-row { grid-template-columns: 1fr; }
+      .preview { border-right: none; border-bottom: 1px solid var(--border); }
+      .preview:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-header">
+      <h1>idea-NOMAD · 로고 후보 5선</h1>
+      <p>각 후보는 다크/라이트 배경 미리보기 + 다양한 크기에서 어떻게 보이는지 확인 가능합니다</p>
+    </div>
+
+    <div class="candidates">
+      <!-- Candidate A -->
+      <div class="candidate">
+        <div class="candidate-header">
+          <div class="candidate-id">
+            <span class="candidate-letter">A</span>
+            <div>
+              <div class="candidate-title">미니멀 워드마크</div>
+              <div class="candidate-subtitle">Minimal Wordmark</div>
+            </div>
+          </div>
+          <span class="candidate-tag">격식 · 정제</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview dark">
+            <img src="/logos/logo-a-minimal.svg" alt="Logo A on dark" />
+            <span class="preview-label">DARK</span>
+          </div>
+          <div class="preview light">
+            <img src="/logos/logo-a-minimal.svg" alt="Logo A on light" style="filter: invert(0.92) hue-rotate(180deg);" />
+            <span class="preview-label">LIGHT</span>
+          </div>
+        </div>
+        <div class="scale-row">
+          <img src="/logos/logo-a-minimal.svg" alt="Logo A large" />
+        </div>
+        <div class="candidate-desc">
+          <strong>특징:</strong> 한 줄 텍스트, "idea"는 얇게 회색, "-NOMAD"는 굵게 네온 그린. 가장 <strong>정제되고 격식 있는</strong> 느낌. 다크/라이트 양쪽 배경 모두 잘 어울림. 명함, 공식 문서, 푸터에 적합.
+        </div>
+      </div>
+
+      <!-- Candidate B -->
+      <div class="candidate">
+        <div class="candidate-header">
+          <div class="candidate-id">
+            <span class="candidate-letter">B</span>
+            <div>
+              <div class="candidate-title">심볼 + 워드마크</div>
+              <div class="candidate-subtitle">Symbol + Wordmark</div>
+            </div>
+          </div>
+          <span class="candidate-tag">균형 · 다용도</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview dark">
+            <img src="/logos/logo-b-symbol.svg" alt="Logo B on dark" />
+            <span class="preview-label">DARK</span>
+          </div>
+          <div class="preview light">
+            <img src="/logos/logo-b-symbol.svg" alt="Logo B on light" style="filter: invert(0.92) hue-rotate(180deg);" />
+            <span class="preview-label">LIGHT</span>
+          </div>
+        </div>
+        <div class="scale-row">
+          <img src="/logos/logo-b-symbol.svg" alt="Logo B large" />
+        </div>
+        <div class="candidate-desc">
+          <strong>특징:</strong> 좌측 추상 아이콘(빛나는 원 + 3개 노드 = 아이디어+떠돌이) + 우측 워드마크. <strong>파비콘, 명함, 앱 아이콘</strong> 등 어디든 잘 어울리는 다용도 로고. 아이콘만 따로 써서 앱 아이콘으로도 사용 가능.
+        </div>
+      </div>
+
+      <!-- Candidate C -->
+      <div class="candidate">
+        <div class="candidate-header">
+          <div class="candidate-id">
+            <span class="candidate-letter">C</span>
+            <div>
+              <div class="candidate-title">모노스페이스 / 개발자</div>
+              <div class="candidate-subtitle">Monospace · Dev</div>
+            </div>
+          </div>
+          <span class="candidate-tag dev">DEV · 깃허브</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview dark">
+            <img src="/logos/logo-c-dev.svg" alt="Logo C on dark" />
+            <span class="preview-label">DARK</span>
+          </div>
+          <div class="preview light">
+            <img src="/logos/logo-c-dev.svg" alt="Logo C on light" style="filter: invert(0.92) hue-rotate(180deg);" />
+            <span class="preview-label">LIGHT</span>
+          </div>
+        </div>
+        <div class="scale-row">
+          <img src="/logos/logo-c-dev.svg" alt="Logo C large" />
+        </div>
+        <div class="candidate-desc">
+          <strong>특징:</strong> JetBrains Mono 폰트, " // idea-NOMAD.com " 코드 주석 스타일 + 깜빡이는 커서. <strong>개발자·메이커 커뮤니티</strong>에 강하게 어필. 깃허브 README, 기술 블로그, 개발자 콘퍼런스 발표자료에 최적.
+        </div>
+      </div>
+
+      <!-- Candidate D -->
+      <div class="candidate">
+        <div class="candidate-header">
+          <div class="candidate-id">
+            <span class="candidate-letter">D</span>
+            <div>
+              <div class="candidate-title">그라데이션 / 모던</div>
+              <div class="candidate-subtitle">Gradient · Modern</div>
+            </div>
+          </div>
+          <span class="candidate-tag modern">스타트업 · 화려</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview dark">
+            <img src="/logos/logo-d-gradient.svg" alt="Logo D on dark" />
+            <span class="preview-label">DARK</span>
+          </div>
+          <div class="preview light">
+            <img src="/logos/logo-d-gradient.svg" alt="Logo D on light" />
+            <span class="preview-label">LIGHT</span>
+          </div>
+        </div>
+        <div class="scale-row">
+          <img src="/logos/logo-d-gradient.svg" alt="Logo D large" />
+        </div>
+        <div class="candidate-desc">
+          <strong>특징:</strong> 시안↔그린 그래디언트, 둥근 카드 배경. SaaS·핀테크 스타트업처럼 <strong>트렌디하고 화려한</strong> 느낌. 자기소개서/포트폴리오 1페이지 커버, SNS 프로필, 마케팅 자료에 적합. 다크 배경에서 더 빛남.
+        </div>
+      </div>
+
+      <!-- Candidate E -->
+      <div class="candidate">
+        <div class="candidate-header">
+          <div class="candidate-id">
+            <span class="candidate-letter">E</span>
+            <div>
+              <div class="candidate-title">한국 시장 / 에디토리얼</div>
+              <div class="candidate-subtitle">Korean · Editorial</div>
+            </div>
+          </div>
+          <span class="candidate-tag">신뢰 · 정돈</span>
+        </div>
+        <div class="preview-row">
+          <div class="preview dark">
+            <img src="/logos/logo-e-korean.svg" alt="Logo E on dark" />
+            <span class="preview-label">DARK</span>
+          </div>
+          <div class="preview light">
+            <img src="/logos/logo-e-korean.svg" alt="Logo E on light" style="filter: invert(0.92) hue-rotate(180deg);" />
+            <span class="preview-label">LIGHT</span>
+          </div>
+        </div>
+        <div class="scale-row">
+          <img src="/logos/logo-e-korean.svg" alt="Logo E large" />
+        </div>
+        <div class="candidate-desc">
+          <strong>특징:</strong> 좌측 "iN" 기하학 마크 + "idea"는 이탤릭 세리프 + "-NOMAD"는 굵은 산세리프 + 한글 부제. <strong>한국 시장 신뢰감·전문성</strong> 강조. 강의 홍보, 기업 제안서, 한국 B2B 클라이언트에 가장 잘 어울림.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      마음에 드는 후보의 알파벳(A/B/C/D/E)을 알려주시면 헤더/푸터/파비콘에 바로 적용해 드릴게요.
+    </div>
+  </div>
+</body>
+</html>

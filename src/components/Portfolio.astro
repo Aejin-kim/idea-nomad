@@ -1,0 +1,248 @@
+---
+import { t } from '../i18n/ui';
+// Portfolio: Showcase of past work — Korean market focused
+---
+
+<section id="portfolio" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge"><span class="lang-ko">{t.ko.portfolioBadge}</span><span class="lang-en">{t.en.portfolioBadge}</span></div>
+      <h2 class="section-title">
+        <span class="lang-ko">{t.ko.portfolioTitle}</span>
+        <span class="lang-en">{t.en.portfolioTitle}</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="lang-ko">{t.ko.portfolioDesc}</span>
+        <span class="lang-en">{t.en.portfolioDesc}</span>
+      </p>
+    </div>
+
+    <div class="portfolio-grid">
+      <!-- Project 1: Software -->
+      <article class="portfolio-card">
+        <div class="portfolio-image">
+          <img
+            src="/images/portfolio-website.jpg"
+            alt="중소기업/소상공인 웹사이트 구축 사례"
+            loading="lazy"
+          />
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag"><span class="lang-ko">{t.ko.portfolio1Tag}</span><span class="lang-en">{t.en.portfolio1Tag}</span></span>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <h3>
+            <span class="lang-ko">{t.ko.portfolio1Title}</span>
+            <span class="lang-en">{t.en.portfolio1Title}</span>
+          </h3>
+          <p>
+            <span class="lang-ko">{t.ko.portfolio1Desc}</span>
+            <span class="lang-en">{t.en.portfolio1Desc}</span>
+          </p>
+          <a href="/#contact" class="portfolio-link">
+            <span class="lang-ko">자세히 보기 →</span>
+            <span class="lang-en">Learn more →</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 2: IT Education (FEATURED) -->
+      <article class="portfolio-card featured">
+        <div class="featured-tag">
+          <span class="lang-ko">⭐ 인기 강의</span>
+          <span class="lang-en">⭐ Popular Course</span>
+        </div>
+        <div class="portfolio-image">
+          <img
+            src="/images/portfolio-lecture.jpg"
+            alt="입문자 대상 바이브 코딩 강의 현장"
+            loading="lazy"
+          />
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag"><span class="lang-ko">{t.ko.portfolio2Tag}</span><span class="lang-en">{t.en.portfolio2Tag}</span></span>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <h3>
+            <span class="lang-ko">{t.ko.portfolio2Title}</span>
+            <span class="lang-en">{t.en.portfolio2Title}</span>
+          </h3>
+          <p>
+            <span class="lang-ko">{t.ko.portfolio2Desc}</span>
+            <span class="lang-en">{t.en.portfolio2Desc}</span>
+          </p>
+          <a href="/#contact" class="portfolio-link">
+            <span class="lang-ko">강의 문의하기 →</span>
+            <span class="lang-en">Inquire about this course →</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Project 3: Maker / Hardware -->
+      <article class="portfolio-card">
+        <div class="portfolio-image">
+          <img
+            src="/images/portfolio-kiosk.jpg"
+            alt="라즈베리파이 키오스크 시스템 제작 사례 - 한국 매장"
+            loading="lazy"
+          />
+          <div class="portfolio-overlay">
+            <span class="portfolio-tag"><span class="lang-ko">{t.ko.portfolio3Tag}</span><span class="lang-en">{t.en.portfolio3Tag}</span></span>
+          </div>
+        </div>
+        <div class="portfolio-body">
+          <h3>
+            <span class="lang-ko">{t.ko.portfolio3Title}</span>
+            <span class="lang-en">{t.en.portfolio3Title}</span>
+          </h3>
+          <p>
+            <span class="lang-ko">{t.ko.portfolio3Desc}</span>
+            <span class="lang-en">{t.en.portfolio3Desc}</span>
+          </p>
+          <a href="/#contact" class="portfolio-link">
+            <span class="lang-ko">자세히 보기 →</span>
+            <span class="lang-en">Learn more →</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(0, 245, 160, 0.08);
+    border: 1px solid rgba(0, 245, 160, 0.2);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .portfolio-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+  }
+
+  .portfolio-card.featured {
+    border-color: rgba(0, 245, 160, 0.4);
+    box-shadow: 0 0 40px rgba(0, 245, 160, 0.1);
+  }
+
+  .portfolio-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .portfolio-card.featured:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 50px rgba(0, 245, 160, 0.18);
+  }
+
+  .featured-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 4px 12px;
+    background: var(--accent);
+    color: #0a0e1a;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+
+  .portfolio-image {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .portfolio-card:hover .portfolio-image img {
+    transform: scale(1.08);
+  }
+
+  .portfolio-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  }
+
+  .portfolio-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0, 245, 160, 0.2);
+    border: 1px solid rgba(0, 245, 160, 0.4);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    backdrop-filter: blur(8px);
+  }
+
+  .portfolio-body {
+    padding: 24px;
+  }
+
+  .portfolio-body h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .portfolio-body p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .portfolio-link {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: var(--transition);
+  }
+
+  .portfolio-link:hover {
+    text-shadow: 0 0 12px var(--accent-glow);
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 900px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

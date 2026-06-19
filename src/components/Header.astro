@@ -1,0 +1,168 @@
+---
+// Header: Sticky navigation with language toggle
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img
+        src="/images/logo.svg"
+        alt="idea-NOMAD"
+        class="logo-image"
+        width="200"
+        height="60"
+      />
+    </a>
+
+    <nav class="nav-links">
+      <a href="/#services"><span class="lang-ko">서비스</span><span class="lang-en">Services</span></a>
+      <a href="/#portfolio"><span class="lang-ko">포트폴리오</span><span class="lang-en">Portfolio</span></a>
+      <a href="/blog"><span class="lang-ko">블로그</span><span class="lang-en">Blog</span></a>
+      <a href="/#contact" class="nav-cta"><span class="lang-ko">문의하기</span><span class="lang-en">Contact</span></a>
+    </nav>
+
+    <button id="lang-toggle" class="lang-toggle" onclick="toggleLang()" aria-label="Toggle language">
+      <span class="lang-ko">🌐 EN</span>
+      <span class="lang-en">🌐 한국어</span>
+    </button>
+
+    <button class="mobile-menu-btn" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    transition: var(--transition);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 20px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .logo .logo-image {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .logo-mark {
+    font-size: 1.5rem;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-left: auto;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: var(--transition);
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .nav-cta {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    color: var(--accent) !important;
+  }
+
+  .nav-cta:hover {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+
+  .lang-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+
+  .lang-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      gap: 16px;
+      transform: translateY(-150%);
+      transition: var(--transition);
+    }
+
+    body.nav-open .nav-links {
+      transform: translateY(0);
+    }
+
+    .mobile-menu-btn {
+      display: flex;
+    }
+
+    .lang-toggle {
+      font-size: 0.8rem;
+    }
+  }
+</style>

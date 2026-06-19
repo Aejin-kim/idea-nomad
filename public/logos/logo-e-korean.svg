@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 120" width="440" height="120">
+  <!--
+    Logo E: Korean Market / Editorial
+    Pretendard + serif accent, refined typography
+    Trustworthy, professional, Korea-friendly
+  -->
+  <defs>
+    <filter id="glowE" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Decorative left mark: geometric "i" + "N" mark -->
+  <g transform="translate(50, 60)">
+    <!-- vertical line (i) -->
+    <line x1="-12" y1="-22" x2="-12" y2="22" stroke="#00f5a0" stroke-width="3" stroke-linecap="round" filter="url(#glowE)"/>
+    <!-- dot of i -->
+    <circle cx="-12" cy="-30" r="3" fill="#00f5a0"/>
+    <!-- N bracket -->
+    <path d="M 4 -22 L 4 22 M 4 -22 L 22 22 M 22 -22 L 22 22"
+          stroke="#9ca3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- idea- (serif, refined) -->
+  <text x="240" y="68" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="44" font-style="italic" font-weight="400" letter-spacing="-1"
+        fill="#9ca3b8">idea</text>
+
+  <!-- -NOMAD (bold sans, neon) -->
+  <text x="240" y="68" text-anchor="middle"
+        font-family="-apple-system, system-ui, 'Pretendard', sans-serif"
+        font-size="44" font-weight="900" letter-spacing="0"
+        fill="#00f5a0" filter="url(#glowE)" dx="95">-NOMAD</text>
+
+  <!-- Korean subtitle -->
+  <text x="240" y="92" text-anchor="middle"
+        font-family="-apple-system, system-ui, 'Pretendard', sans-serif"
+        font-size="11" font-weight="500" letter-spacing="2"
+        fill="#6b7390">아이디어의 유목민</text>
+</svg>

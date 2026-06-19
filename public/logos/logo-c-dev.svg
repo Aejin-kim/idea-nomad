@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" width="500" height="100">
+  <!--
+    Logo C: Monospace / Developer
+    JetBrains Mono style, looks like a code editor line
+    Domain-first branding, dev community feel
+  -->
+  <defs>
+    <filter id="glowC" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Comment-style prefix -->
+  <text x="40" y="60" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace"
+        font-size="22" font-weight="500" fill="#6b7390">//</text>
+
+  <!-- idea in muted mono -->
+  <text x="75" y="60" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace"
+        font-size="26" font-weight="500" letter-spacing="-0.5"
+        fill="#9ca3b8">idea</text>
+
+  <!-- -NOMAD in bold neon -->
+  <text x="153" y="60" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace"
+        font-size="26" font-weight="800" letter-spacing="-0.5"
+        fill="#00f5a0" filter="url(#glowC)">-NOMAD</text>
+
+  <!-- .com in cyan -->
+  <text x="290" y="60" font-family="'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace"
+        font-size="26" font-weight="500" letter-spacing="-0.5"
+        fill="#00d4ff">.com</text>
+
+  <!-- Cursor blink -->
+  <rect x="395" y="38" width="14" height="26" fill="#00f5a0" opacity="0.7">
+    <animate attributeName="opacity" values="0.7;0.2;0.7" dur="1.2s" repeatCount="indefinite"/>
+  </rect>
+</svg>

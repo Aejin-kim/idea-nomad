@@ -1,0 +1,133 @@
+---
+import { t } from '../i18n/ui';
+// Footer
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        <img
+          src="/images/logo.svg"
+          alt="idea-NOMAD"
+          class="logo-image"
+          width="200"
+          height="60"
+        />
+      </a>
+      <p class="footer-tagline">
+        <span class="lang-ko">{t.ko.footerTagline}</span>
+        <span class="lang-en">{t.en.footerTagline}</span>
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4><span class="lang-ko">서비스</span><span class="lang-en">Services</span></h4>
+        <a href="/#services"><span class="lang-ko">소프트웨어 개발</span><span class="lang-en">Software</span></a>
+        <a href="/#services"><span class="lang-ko">IT 교육 · 강의</span><span class="lang-en">IT Education</span></a>
+        <a href="/#services"><span class="lang-ko">메이커 · 하드웨어</span><span class="lang-en">Maker</span></a>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-ko">바로가기</span><span class="lang-en">Links</span></h4>
+        <a href="/#portfolio"><span class="lang-ko">포트폴리오</span><span class="lang-en">Portfolio</span></a>
+        <a href="/blog"><span class="lang-ko">블로그</span><span class="lang-en">Blog</span></a>
+        <a href="/#contact"><span class="lang-ko">강의 / 프로젝트 문의</span><span class="lang-en">Contact</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} idea-NOMAD. <span class="lang-ko">모든 권리 보유.</span><span class="lang-en">All rights reserved.</span></p>
+    <p class="footer-built">{t.ko.footerDomain} · <span class="lang-ko">Astro로 제작</span><span class="lang-en">Built with Astro</span></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    padding: 60px 0 30px;
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-brand {
+    max-width: 300px;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .footer-logo .logo-image {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .footer-tagline {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 80px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  .footer-col a {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    transition: var(--transition);
+  }
+
+  .footer-col a:hover {
+    color: var(--accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 768px) {
+    .footer-inner {
+      flex-direction: column;
+      gap: 32px;
+    }
+    .footer-links {
+      gap: 40px;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="idea-NOMAD mark">
+  <!-- Thin outer circle (lime green, thinner than letters) -->
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#aaff00" stroke-width="2.2"/>
+
+  <!-- "i" — solid dot + solid thick rectangle (slimmer than N) -->
+  <!-- Position: left side of circle, vertically centered -->
+  <circle cx="22" cy="22" r="3.2" fill="#aaff00"/>
+  <rect x="20" y="27.5" width="4" height="17" fill="#aaff00"/>
+
+  <!-- "N" — solid shape built from two vertical bars + thick diagonal -->
+  <!-- Position: right of "i", larger and bolder -->
+  <g fill="#aaff00">
+    <!-- Left vertical bar of N -->
+    <rect x="32" y="18" width="5" height="28"/>
+    <!-- Diagonal of N (thick parallelogram) -->
+    <polygon points="37,18 42,18 49,46 44,46"/>
+    <!-- Right vertical bar of N -->
+    <rect x="44" y="18" width="5" height="28"/>
+  </g>
+</svg>
